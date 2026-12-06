@@ -105,6 +105,7 @@ class FrontendManager:
     initialized: bool = False
     ack_map: Dict[int, List[UserReply]] = field(default_factory=dict)
     event_map: Dict[int, asyncio.Event] = field(default_factory=dict)
+    shutting_down: bool = False
 
     def new_user(self) -> int:
         uid = self.uid_counter
@@ -209,6 +210,7 @@ class FrontendManager:
         await self.send_one(AbortMsg(uid=uid))
 
     def shutdown(self):
+        self.shutting_down = True
         self.send_tokenizer.stop()
         self.recv_tokenizer.stop()
 
